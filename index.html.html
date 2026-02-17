@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🇳🇬 Nigeria Tax Calculator 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --green-deep:   #005c3a;
+      --green-mid:    #007a4e;
+      --green-bright: #00a86b;
+      --green-light:  #00c97d;
+      --green-pale:   #e6f7f0;
+      --red-accent:   #e84545;
+      --amber-accent: #f59e0b;
+      --blue-accent:  #3b82f6;
+      --purple-accent:#a855f7;
+      --surface-white: rgba(255,255,255,0.72);
+      --border-glass:  rgba(255,255,255,0.85);
+      --shadow-soft:   0 8px 40px rgba(0,90,60,0.10), 0 2px 8px rgba(0,0,0,0.05);
+      --shadow-hard:   0 16px 60px rgba(0,90,60,0.18);
+      --ink:      #0d1f17;
+      --ink-muted:#5a7268;
+      --ink-faint:#9db9ae;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'DM Sans', sans-serif;
+      background: #d8ede5;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 15% 10%,  rgba(0,200,120,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 85% 85%,  rgba(0,168,107,0.14) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 50% 50%,  rgba(255,255,255,0.35) 0%, transparent 70%),
+        url("data:image/svg+xml,%3Csvg width='52' height='52' viewBox='0 0 52 52' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M26 0v52M0 26h52' stroke='%23006B3C' stroke-width='0.3' opacity='0.12'/%3E%3C/svg%3E");
+      padding: 24px 16px 60px;
+      overflow-x: hidden;
+    }
+
+    .wrap { max-width: 880px; margin: 0 auto; }
+
+    /* ─── HEADER ─── */
+    .header {
+      text-align: center;
+      padding: 20px 0 32px;
+      animation: fadeDown 0.6s ease both;
+    }
+    .flag-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(0,168,107,0.35);
+      backdrop-filter: blur(12px);
+      padding: 5px 14px 5px 10px;
+      border-radius: 30px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--green-deep);
+      margin-bottom: 16px;
+    }
+    .flag-badge .live-dot {
+      width: 8px; height: 8px;
+      background: var(--green-bright);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%      { opacity:0.6; transform:scale(1.3); }
+    }
+    .header h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .header h1 em { font-style: italic; color: var(--green-bright); }
+    .header p { color: var(--ink-muted); font-size: 0.9rem; }
+
+    /* ─── MAIN TABS ─── */
+    .main-tabs {
+      display: flex;
+      background: rgba(255,255,255,0.50);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid var(--border-glass);
+      border-radius: 22px;
+      padding: 6px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-soft);
+      animation: fadeUp 0.5s ease both;
+    }
+    .main-tab {
+      flex: 1;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 16px;
+      background: transparent;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .main-tab .tab-icon { font-size: 1.1rem; transition: transform 0.25s; }
+    .main-tab:hover { color: var(--ink); }
+    .main-tab.active {
+      background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(0,168,107,0.32);
+    }
+    .main-tab.active .tab-icon { transform: scale(1.15); }
+
+    /* ─── GLASS CARD ─── */
+    .glass {
+      background: var(--surface-white);
+      backdrop-filter: blur(24px) saturate(1.4);
+      -webkit-backdrop-filter: blur(24px) saturate(1.4);
+      border: 1.5px solid var(--border-glass);
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+      padding: 32px;
+      margin-bottom: 20px;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    @keyframes fadeDown { from { opacity:0; transform:translateY(-18px); } to { opacity:1; transform:none; } }
+    @keyframes fadeUp   { from { opacity:0; transform:translateY(22px);  } to { opacity:1; transform:none; } }
+
+    /* ─── SECTION HEAD ─── */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .sec-icon {
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 12px rgba(0,168,107,0.30);
+      flex-shrink: 0;
+    }
+    .sec-head-text h2 { font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .sec-head-text span { font-size: 0.78rem; color: var(--ink-faint); }
+
+    /* ─── INPUTS ─── */
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 540px) { .input-grid { grid-template-columns: 1fr !important; } }
+
+    .field label {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 7px;
+    }
+    /* When label sits inside a .label-row flex container, zero its own margin */
+    .label-row label { margin-bottom: 0; }
+    /* Give the field-wrap below a label-row its top gap */
+    .label-row + .field-wrap { margin-top: 7px; }
+    .field-wrap { position: relative; }
+    .field-wrap .sym {
+      position: absolute;
+      left: 14px; top: 50%;
+      transform: translateY(-50%);
+      font-weight: 800; font-size: 1rem;
+      color: var(--green-bright);
+      pointer-events: none;
+      font-family: 'DM Serif Display', serif;
+    }
+    .field-wrap input {
+      width: 100%;
+      padding: 13px 14px 13px 34px;
+      background: rgba(255,255,255,0.55);
+      border: 1.5px solid rgba(0,168,107,0.20);
+      border-radius: 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem; font-weight: 600;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      -moz-appearance: textfield;
+    }
+    .field-wrap input::-webkit-outer-spin-button,
+    .field-wrap input::-webkit-inner-spin-button { -webkit-appearance: none; }
+    .field-wrap input::placeholder { color: #c0d4cc; font-weight: 400; }
+    .field-wrap input:focus {
+      border-color: var(--green-bright);
+      background: rgba(255,255,255,0.90);
+      box-shadow: 0 0 0 3.5px rgba(0,168,107,0.14);
+    }
+
+    /* ─── BUSINESS TYPE SELECTOR ─── */
+    .biz-toggle {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .biz-opt {
+      flex: 1;
+      padding: 16px 12px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(0,168,107,0.20);
+      background: rgba(255,255,255,0.45);
+      cursor: pointer;
+      transition: all 0.22s;
+      text-align: center;
+      display: block;
+    }
+    .biz-opt input[type="radio"] { display: none; }
+    .biz-opt .bo-icon { font-size: 1.8rem; margin-bottom: 8px; display: block; }
+    .biz-opt .bo-title { font-size: 0.82rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+    .biz-opt .bo-sub   { font-size: 0.71rem; color: var(--ink-faint); line-height: 1.45; }
+    .biz-opt:hover { border-color: rgba(0,168,107,0.40); background: rgba(255,255,255,0.65); }
+    .biz-opt.selected {
+      border-color: var(--green-bright);
+      background: rgba(0,168,107,0.08);
+      box-shadow: 0 0 0 3px rgba(0,168,107,0.12);
+    }
+    .biz-opt.selected .bo-title { color: var(--green-deep); }
+    @media (max-width: 480px) { .biz-toggle { flex-direction: column; } }
+
+    /* ─── INFO CHIPS ─── */
+    .info-row {
+      display: flex; flex-wrap: wrap;
+      gap: 8px; margin-top: 16px;
+    }
+    .chip {
+      display: flex; align-items: center; gap: 5px;
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(0,90,60,0.10);
+      padding: 5px 11px; border-radius: 20px;
+      font-size: 0.73rem; color: var(--ink-muted); font-weight: 500;
+    }
+    .chip strong { color: var(--ink); }
+
+    /* ─── BUTTON ROW ─── */
+    .btn-row { display: flex; gap: 12px; margin-top: 22px; }
+
+    .calc-btn {
+      flex: 1; padding: 16px;
+      background: linear-gradient(135deg, var(--green-mid) 0%, var(--green-light) 100%);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem; font-weight: 700; letter-spacing: 0.4px;
+      border: none; border-radius: 16px; cursor: pointer;
+      box-shadow: 0 6px 22px rgba(0,168,107,0.38), 0 1px 0 rgba(255,255,255,0.18) inset;
+      transition: transform 0.18s, box-shadow 0.18s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .calc-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0,168,107,0.45), 0 1px 0 rgba(255,255,255,0.18) inset;
+    }
+    .calc-btn:active { transform: translateY(0); }
+
+    .reset-btn {
+      padding: 16px 20px;
+      background: rgba(255,255,255,0.60);
+      color: var(--ink-muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem; font-weight: 700;
+      border: 1.5px solid rgba(0,90,60,0.15);
+      border-radius: 16px; cursor: pointer;
+      transition: transform 0.18s, background 0.18s, color 0.18s, border-color 0.18s;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      white-space: nowrap;
+    }
+    .reset-btn:hover {
+      background: rgba(232,69,69,0.08);
+      color: var(--red-accent);
+      border-color: rgba(232,69,69,0.30);
+      transform: translateY(-2px);
+    }
+    .reset-btn:active { transform: translateY(0); }
+
+    /* ─── HERO BANNER ─── */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 50%, var(--green-bright) 100%);
+      border-radius: 28px;
+      padding: 36px 32px;
+      margin-bottom: 20px;
+      color: #fff;
+      position: relative; overflow: hidden;
+      box-shadow: var(--shadow-hard);
+      animation: fadeUp 0.45s ease both;
+    }
+    .hero-banner::before, .hero-banner::after {
+      content: ''; position: absolute; border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+    }
+    .hero-banner::before { width:260px; height:260px; top:-80px; right:-50px; }
+    .hero-banner::after  { width:180px; height:180px; bottom:-70px; left:-30px; }
+
+    .hero-inner {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap; gap: 20px;
+      position: relative; z-index: 1;
+    }
+    .hero-left .tag {
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      opacity: 0.7; margin-bottom: 6px;
+    }
+    .hero-left .amount {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 7vw, 3.4rem);
+      line-height: 1; letter-spacing: -0.5px;
+    }
+    .hero-left .period { font-size: 0.82rem; opacity: 0.65; margin-top: 6px; }
+
+    .hero-right { display: flex; flex-direction: column; gap: 10px; min-width: 160px; }
+    .mini-stat {
+      background: rgba(255,255,255,0.13);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 12px;
+      padding: 9px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .mini-stat .ms-label { font-size: 0.72rem; opacity: 0.7; }
+    .mini-stat .ms-val   { font-size: 0.82rem; font-weight: 700; }
+
+    /* ─── EXEMPT BANNER ─── */
+    .exempt-banner {
+      background: linear-gradient(135deg, #004d2e, #006b40);
+      border-radius: 28px;
+      padding: 40px 32px;
+      margin-bottom: 20px;
+      color: #fff;
+      text-align: center;
+      box-shadow: var(--shadow-hard);
+      animation: fadeUp 0.45s ease both;
+      position: relative; overflow: hidden;
+    }
+    .exempt-banner::before {
+      content: ''; position: absolute;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      top: -100px; right: -80px;
+    }
+    .exempt-big   { font-size: 3rem; margin-bottom: 12px; position: relative; z-index:1; }
+    .exempt-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      margin-bottom: 10px; position: relative; z-index:1;
+    }
+    .exempt-sub  { font-size: 0.88rem; opacity: 0.78; line-height: 1.65; position: relative; z-index:1; }
+    .exempt-pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 20px;
+      padding: 5px 18px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 16px;
+      letter-spacing: 0.5px;
+      position: relative; z-index:1;
+    }
+
+    /* ─── PERIOD TOGGLE ─── */
+    .period-row { display: flex; gap: 8px; margin-bottom: 22px; }
+    .period-btn {
+      flex: 1; padding: 9px 12px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(0,168,107,0.22);
+      background: transparent;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem; font-weight: 600;
+      color: var(--ink-muted); cursor: pointer;
+      transition: all 0.2s;
+    }
+    .period-btn.active {
+      background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+      color: #fff; border-color: transparent;
+      box-shadow: 0 3px 12px rgba(0,168,107,0.28);
+    }
+
+    /* ─── PAYSLIP TABLE ─── */
+    .payslip { width: 100%; border-collapse: collapse; }
+    .payslip tr { border-bottom: 1px solid rgba(0,90,60,0.07); }
+    .payslip tr:last-child { border-bottom: none; }
+    .payslip td {
+      padding: 11px 6px;
+      font-size: 0.88rem; color: var(--ink-muted);
+      vertical-align: middle;
+    }
+    .payslip td:last-child {
+      text-align: right; font-weight: 700;
+      color: var(--ink); font-variant-numeric: tabular-nums;
+    }
+    .row-label { display: flex; align-items: center; gap: 9px; }
+    .dot { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+    .dot-green  { background: var(--green-bright); }
+    .dot-blue   { background: var(--blue-accent); }
+    .dot-amber  { background: var(--amber-accent); }
+    .dot-red    { background: var(--red-accent); }
+    .dot-purple { background: var(--purple-accent); }
+
+    .payslip .deduct-val { color: var(--red-accent) !important; }
+    .payslip .sub-hd td {
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.8px; text-transform: uppercase;
+      color: var(--ink-faint); padding: 14px 6px 5px;
+      border-bottom: none;
+    }
+    .payslip .divider td { padding:0; border-bottom: 2px solid rgba(0,168,107,0.18); }
+    .payslip .net-row td { padding-top:14px; padding-bottom:4px; font-size:0.98rem; }
+    .payslip .net-row td:first-child { font-weight:700; color: var(--green-deep); }
+    .payslip .net-row td:last-child  { color: var(--green-bright); font-size:1.05rem; }
+
+    /* ─── BREAKDOWN TOGGLE ─── */
+    .breakdown-btn {
+      width: 100%; margin-top: 20px;
+      padding: 13px 18px;
+      background: var(--green-pale);
+      border: 1.5px solid rgba(0,168,107,0.28);
+      border-radius: 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; font-weight: 700;
+      color: var(--green-deep); cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.2s;
+    }
+    .breakdown-btn:hover { background: rgba(0,168,107,0.14); }
+
+    .arrow-icon {
+      display: inline-block;
+      transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+      font-style: normal; font-size: 0.8rem;
+    }
+    .arrow-icon.open { transform: rotate(180deg); }
+
+    .breakdown-body { display: none; margin-top: 16px; animation: fadeUp 0.3s ease both; }
+    .breakdown-body.open { display: block; }
+
+    .chargeable-pill {
+      background: linear-gradient(90deg, rgba(0,168,107,0.08), rgba(0,168,107,0.04));
+      border: 1px solid rgba(0,168,107,0.20);
+      border-radius: 12px; padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-size: 0.83rem;
+    }
+    .chargeable-pill .cp-label { color: var(--ink-muted); font-weight: 500; }
+    .chargeable-pill .cp-val   { font-weight: 800; color: var(--green-deep); font-size: 0.9rem; }
+    .etr-badge {
+      background: rgba(59,130,246,0.10); color: var(--blue-accent);
+      padding: 3px 10px; border-radius: 20px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.5px;
+    }
+
+    .band-list { display: flex; flex-direction: column; gap: 6px; }
+    .band-card {
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(0,90,60,0.08);
+      border-radius: 14px; padding: 13px 16px;
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .band-num {
+      width:30px; height:30px; border-radius:8px;
+      background: rgba(0,168,107,0.10); color: var(--green-mid);
+      font-size:0.73rem; font-weight:800;
+      display:flex; align-items:center; justify-content:center;
+      flex-shrink:0;
+    }
+    .band-num.hit {
+      background: linear-gradient(135deg, var(--green-mid), var(--green-light));
+      color: #fff;
+    }
+    .band-detail { flex:1; }
+    .band-detail .b-name { font-size:0.83rem; font-weight:700; color:var(--ink); margin-bottom:2px; }
+    .band-detail .b-desc { font-size:0.73rem; color:var(--ink-faint); margin-bottom:7px; }
+    .bar-track { height:5px; background:rgba(0,90,60,0.09); border-radius:3px; overflow:hidden; }
+    .bar-fill  {
+      height:100%; border-radius:3px;
+      background:linear-gradient(90deg, var(--green-bright), var(--green-light));
+      transition:width 0.7s cubic-bezier(0.4,0,0.2,1);
+    }
+    .band-tax-val { font-size:0.85rem; font-weight:800; text-align:right; min-width:100px; flex-shrink:0; }
+    .band-tax-val.zero { color: var(--ink-faint); }
+    .band-tax-val.hit  { color: var(--red-accent); }
+
+    .total-band-row {
+      margin-top:8px; padding:12px 16px;
+      background: rgba(232,69,69,0.06);
+      border: 1.5px solid rgba(232,69,69,0.18);
+      border-radius:12px;
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .total-band-row .tb-label { font-weight:700; color:var(--ink); font-size:0.85rem; }
+    .total-band-row .tb-val   { font-weight:800; color:var(--red-accent); font-size:0.88rem; }
+
+    /* ─── BUSINESS RESULT CARDS ─── */
+    .biz-result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 480px) { .biz-result-grid { grid-template-columns: 1fr; } }
+
+    .biz-stat-card {
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(0,90,60,0.08);
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+    .biz-stat-card .bsc-label {
+      font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.6px;
+      color: var(--ink-faint); margin-bottom: 6px;
+    }
+    .biz-stat-card .bsc-val {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.45rem; color: var(--ink); line-height: 1.1;
+    }
+    .biz-stat-card .bsc-val.red   { color: var(--red-accent); }
+    .biz-stat-card .bsc-val.green { color: var(--green-bright); }
+
+    .biz-breakdown-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(0,90,60,0.07);
+      font-size: 0.88rem;
+    }
+    .biz-breakdown-row:last-child { border-bottom: none; }
+    .biz-breakdown-row .bdr-label { color: var(--ink-muted); display:flex; align-items:center; gap:8px; }
+    .biz-breakdown-row .bdr-val   { font-weight: 700; color: var(--ink); }
+    .biz-breakdown-row .bdr-val.red   { color: var(--red-accent); }
+    .biz-breakdown-row .bdr-val.green { color: var(--green-bright); }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      text-align: center;
+      font-size: 0.73rem;
+      color: var(--ink-faint);
+      margin-top: 28px; line-height: 1.7;
+    }
+
+    /* ─── TAB PANELS ─── */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ─── TOOLTIPS ─── */
+    .label-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+    .label-row label {
+      margin-bottom: 0;        /* override .field label margin */
+    }
+    .tip-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .tip-icon {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: rgba(0,168,107,0.12);
+      border: 1.2px solid rgba(0,168,107,0.30);
+      color: var(--green-mid);
+      font-size: 0.62rem;
+      font-weight: 800;
+      font-style: normal;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.18s, border-color 0.18s;
+      flex-shrink: 0;
+      line-height: 1;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .tip-icon:hover,
+    .tip-icon.active {
+      background: rgba(0,168,107,0.22);
+      border-color: var(--green-bright);
+    }
+    .tip-box {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 9px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 230px;
+      background: #fff;
+      border: 1px solid rgba(0,90,60,0.10);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      box-shadow: 0 8px 28px rgba(0,60,30,0.13), 0 2px 6px rgba(0,0,0,0.06);
+      text-transform: none;
+      letter-spacing: 0;
+      z-index: 100;
+      pointer-events: none;
+    }
+    .tip-box::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: #fff;
+    }
+    .tip-box::before {
+      content: '';
+      position: absolute;
+      top: calc(100% + 1px);
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: rgba(0,90,60,0.10);
+    }
+    /* Reposition if near left edge */
+    .tip-wrap.tip-left .tip-box {
+      left: 0;
+      transform: none;
+    }
+    .tip-wrap.tip-left .tip-box::after  { left: 14px; transform: none; }
+    .tip-wrap.tip-left .tip-box::before { left: 14px; transform: none; }
+
+    .tip-wrap:hover .tip-box,
+    .tip-wrap.open  .tip-box  { display: block; }
+
+    @media (max-width: 440px) {
+      .glass { padding: 22px 18px; }
+      .hero-banner, .exempt-banner { padding: 26px 20px; }
+      .hero-right { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ─── HEADER ─── -->
+  <header class="header">
+    <div class="flag-badge">
+      <div class="live-dot"></div>
+      Finance Act 2026 · PITA &amp; CITA Amended
+    </div>
+    <h1>Nigeria <em>Tax</em> Calculator</h1>
+    <p>PAYE · Sole Proprietorship · Limited Liability Company</p>
+  </header>
+
+  <!-- ─── MAIN TABS ─── -->
+  <div class="main-tabs">
+    <button class="main-tab active" id="tabSalary" onclick="switchTab('Salary')">
+      <span class="tab-icon">👔</span>
+      <span>Salary Earner (PAYE)</span>
+    </button>
+    <button class="main-tab" id="tabBusiness" onclick="switchTab('Business')">
+      <span class="tab-icon">🏢</span>
+      <span>Business Owner</span>
+    </button>
+  </div>
+
+
+  <!-- ════════════════════════════════
+       TAB 1 — SALARY EARNER (PAYE)
+  ════════════════════════════════ -->
+  <div class="tab-panel active" id="panelSalary">
+
+    <div class="glass">
+      <div class="sec-head">
+        <div class="sec-icon">💼</div>
+        <div class="sec-head-text">
+          <h2>Salary Breakdown</h2>
+          <span>Enter your monthly figures in Naira</span>
+        </div>
+      </div>
+
+      <div class="input-grid">
+        <div class="field">
+          <label>Gross Salary</label>
+          <div class="field-wrap">
+            <span class="sym">₦</span>
+            <input type="number" id="gross" placeholder="500,000" min="0" step="1000" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Basic Salary</label>
+          <div class="field-wrap">
+            <span class="sym">₦</span>
+            <input type="number" id="basic" placeholder="250,000" min="0" step="1000" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Housing Allowance</label>
+          <div class="field-wrap">
+            <span class="sym">₦</span>
+            <input type="number" id="housing" placeholder="125,000" min="0" step="1000" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Transport Allowance</label>
+          <div class="field-wrap">
+            <span class="sym">₦</span>
+            <input type="number" id="transport" placeholder="75,000" min="0" step="1000" />
+          </div>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="chip">📌 Pension: <strong>8% of (Basic+Housing+Transport)</strong></div>
+        <div class="chip">🏦 NHF: <strong>2.5% of Basic</strong></div>
+        <div class="chip">🚫 CRA: <strong>Abolished (₦0)</strong></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="calc-btn" onclick="calculatePAYE()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          Calculate My Tax
+        </button>
+        <button class="reset-btn" onclick="resetPAYE()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- PAYE RESULTS -->
+    <div id="payeResults" style="display:none;">
+
+      <div class="hero-banner">
+        <div class="hero-inner">
+          <div class="hero-left">
+            <div class="tag">Monthly Net Pay</div>
+            <div class="amount" id="heroNetPay">₦0.00</div>
+            <div class="period">After all 2026 statutory deductions</div>
+          </div>
+          <div class="hero-right">
+            <div class="mini-stat">
+              <span class="ms-label">Annual Net</span>
+              <span class="ms-val" id="heroAnnualNet">—</span>
+            </div>
+            <div class="mini-stat">
+              <span class="ms-label">Tax Burden</span>
+              <span class="ms-val" id="heroTaxBurden">—</span>
+            </div>
+            <div class="mini-stat">
+              <span class="ms-label">Eff. Tax Rate</span>
+              <span class="ms-val" id="heroETR">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass">
+        <div class="sec-head">
+          <div class="sec-icon">🧾</div>
+          <div class="sec-head-text">
+            <h2>Payslip Summary</h2>
+            <span id="payslipPeriodLabel">Monthly figures</span>
+          </div>
+        </div>
+
+        <div class="period-row">
+          <button class="period-btn active" id="btnMonthly" onclick="setPeriod('monthly')">📅 Monthly</button>
+          <button class="period-btn"        id="btnAnnual"  onclick="setPeriod('annual')">📆 Annual</button>
+        </div>
+
+        <table class="payslip">
+          <tr class="sub-hd"><td colspan="2">Earnings</td></tr>
+          <tr>
+            <td><div class="row-label"><div class="dot dot-green"></div>Gross Salary</div></td>
+            <td id="pGross">—</td>
+          </tr>
+          <tr>
+            <td><div class="row-label"><div class="dot dot-blue"></div>Basic Salary</div></td>
+            <td id="pBasic">—</td>
+          </tr>
+          <tr class="sub-hd"><td colspan="2">Statutory Deductions</td></tr>
+          <tr>
+            <td><div class="row-label"><div class="dot dot-amber"></div>Pension Contribution (8%)</div></td>
+            <td id="pPension" class="deduct-val">—</td>
+          </tr>
+          <tr>
+            <td><div class="row-label"><div class="dot dot-amber"></div>NHF (2.5% of Basic)</div></td>
+            <td id="pNHF" class="deduct-val">—</td>
+          </tr>
+          <tr>
+            <td><div class="row-label"><div class="dot dot-amber"></div>CRA (Abolished 2026)</div></td>
+            <td style="color:var(--ink-faint);font-weight:600;">— ₦0.00</td>
+          </tr>
+          <tr>
+            <td><div class="row-label"><div class="dot dot-red"></div>Income Tax (PAYE)</div></td>
+            <td id="pTax" class="deduct-val">—</td>
+          </tr>
+          <tr class="divider"><td colspan="2"></td></tr>
+          <tr class="net-row">
+            <td>💰 Net Take-Home Pay</td>
+            <td id="pNet">—</td>
+          </tr>
+        </table>
+
+        <button class="breakdown-btn" id="brkBtn" onclick="toggleBreakdown()">
+          <span>📊 Show Tax Band Breakdown</span>
+          <i class="arrow-icon" id="brkArrow">▼</i>
+        </button>
+
+        <div class="breakdown-body" id="brkBody">
+          <div class="chargeable-pill">
+            <span class="cp-label">Annual Chargeable Income</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="cp-val" id="chargeableAmt">—</span>
+              <span class="etr-badge" id="etrBadge">0.00% ETR</span>
+            </div>
+          </div>
+          <div class="band-list" id="bandList"></div>
+          <div class="total-band-row">
+            <span class="tb-label">Total Annual Tax (PAYE)</span>
+            <span class="tb-val" id="totalAnnualTax">—</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /payeResults -->
+  </div><!-- /panelSalary -->
+
+
+  <!-- ════════════════════════════════
+       TAB 2 — BUSINESS OWNER
+  ════════════════════════════════ -->
+  <div class="tab-panel" id="panelBusiness">
+
+    <div class="glass">
+      <div class="sec-head">
+        <div class="sec-icon">🏢</div>
+        <div class="sec-head-text">
+          <h2>Business Structure</h2>
+          <span>Select how your business is registered</span>
+        </div>
+      </div>
+
+      <!-- STRUCTURE SELECTOR -->
+      <div class="biz-toggle">
+        <label class="biz-opt selected" id="optSole" onclick="selectBizType('sole')">
+          <input type="radio" name="bizType" value="sole" checked />
+          <span class="bo-icon">🧑‍💼</span>
+          <div class="bo-title">Sole Proprietorship</div>
+          <div class="bo-sub">Trading in your own name · Direct Assessment · PIT Bands apply</div>
+        </label>
+        <label class="biz-opt" id="optLtd" onclick="selectBizType('ltd')">
+          <input type="radio" name="bizType" value="ltd" />
+          <span class="bo-icon">🏛️</span>
+          <div class="bo-title">Limited Liability Co.</div>
+          <div class="bo-sub">Registered company (Ltd) · Corporate Income Tax · CITA rules apply</div>
+        </label>
+      </div>
+
+      <!-- SOLE INPUTS -->
+      <div id="soleInputs">
+        <div class="input-grid">
+          <div class="field">
+            <div class="label-row">
+              <label>Annual Revenue (Turnover)</label>
+              <div class="tip-wrap tip-left" onclick="toggleTip(this)">
+                <i class="tip-icon">i</i>
+                <div class="tip-box">The total amount of money your business received from sales of goods or services before any expenses are subtracted.</div>
+              </div>
+            </div>
+            <div class="field-wrap">
+              <span class="sym">₦</span>
+              <input type="number" id="sRevenue" placeholder="12,000,000" min="0" step="100000" />
+            </div>
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label>Annual Allowable Expenses</label>
+              <div class="tip-wrap" onclick="toggleTip(this)">
+                <i class="tip-icon">i</i>
+                <div class="tip-box">Costs that were wholly, exclusively, necessarily, and reasonably incurred in the production of your income (e.g., staff salaries, office rent, electricity).</div>
+              </div>
+            </div>
+            <div class="field-wrap">
+              <span class="sym">₦</span>
+              <input type="number" id="sExpenses" placeholder="4,000,000" min="0" step="100000" />
+            </div>
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label>Capital Allowances</label>
+              <div class="tip-wrap" onclick="toggleTip(this)">
+                <i class="tip-icon">i</i>
+                <div class="tip-box">A tax deduction you can claim for the wear and tear of qualifying business assets (e.g., machinery, vehicles, furniture) used to generate income.</div>
+              </div>
+            </div>
+            <div class="field-wrap">
+              <span class="sym">₦</span>
+              <input type="number" id="sCapital" placeholder="500,000" min="0" step="100000" />
+            </div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="chip">📐 Assessable Profit = Revenue − Expenses − Capital Allowances</div>
+          <div class="chip">📊 Standard PIT bands applied to assessable profit</div>
+        </div>
+      </div>
+
+      <!-- LLC INPUTS -->
+      <div id="ltdInputs" style="display:none;">
+        <div class="input-grid">
+          <div class="field">
+            <div class="label-row">
+              <label>Annual Revenue (Turnover)</label>
+              <div class="tip-wrap tip-left" onclick="toggleTip(this)">
+                <i class="tip-icon">i</i>
+                <div class="tip-box">The total amount of money your business received from sales of goods or services before any expenses are subtracted.</div>
+              </div>
+            </div>
+            <div class="field-wrap">
+              <span class="sym">₦</span>
+              <input type="number" id="lRevenue" placeholder="120,000,000" min="0" step="1000000" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Assessable Profit (Profit Before Tax)</label>
+            <div class="field-wrap">
+              <span class="sym">₦</span>
+              <input type="number" id="lProfit" placeholder="30,000,000" min="0" step="1000000" />
+            </div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="chip">✅ Revenue ≤ ₦50M: <strong>0% CIT (Exempt)</strong></div>
+          <div class="chip">🏦 Revenue &gt; ₦50M: <strong>CIT 30% + Dev Levy 4%</strong></div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="calc-btn" onclick="calculateBusiness()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          Calculate Tax
+        </button>
+        <button class="reset-btn" onclick="resetBusiness()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- BUSINESS RESULTS (injected by JS) -->
+    <div id="bizResults" style="display:none;"></div>
+
+  </div><!-- /panelBusiness -->
+
+
+  <div class="footer">
+    Computed per PITA &amp; CITA as amended by Nigeria's Finance Act 2026 · For guidance only.<br/>
+    <strong>Consult a qualified tax professional or FIRS for official advice.</strong>
+  </div>
+
+</div><!-- /wrap -->
+
+<script>
+/* ══════════════════════════════════════════
+   SHARED — PIT BANDS (Finance Act 2026)
+══════════════════════════════════════════ */
+const BANDS = [
+  { width: 800_000,    rate: 0.00, label: 'Band 1', desc: 'First ₦800,000 @ 0%' },
+  { width: 2_200_000,  rate: 0.15, label: 'Band 2', desc: 'Next ₦2,200,000 @ 15%' },
+  { width: 9_000_000,  rate: 0.18, label: 'Band 3', desc: 'Next ₦9,000,000 @ 18%' },
+  { width: 13_000_000, rate: 0.21, label: 'Band 4', desc: 'Next ₦13,000,000 @ 21%' },
+  { width: 25_000_000, rate: 0.23, label: 'Band 5', desc: 'Next ₦25,000,000 @ 23%' },
+  { width: Infinity,   rate: 0.25, label: 'Band 6', desc: 'Balance above ₦50,000,000 @ 25%' },
+];
+
+const fmt = (n) => {
+  if (n === null || n === undefined) return '—';
+  const abs = Math.abs(n);
+  return (n < 0 ? '−' : '') + '₦' + abs.toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+};
+
+function computePITBands(chargeableIncome) {
+  let remaining = Math.max(0, chargeableIncome);
+  let totalTax = 0;
+  const breakdown = [];
+  for (const band of BANDS) {
+    const taxable = band.width === Infinity ? remaining : Math.min(remaining, band.width);
+    const tax = taxable * band.rate;
+    breakdown.push({ ...band, taxable, tax });
+    totalTax += tax;
+    remaining -= taxable;
+    if (remaining <= 0) {
+      const idx = BANDS.indexOf(band);
+      for (let i = idx + 1; i < BANDS.length; i++) {
+        breakdown.push({ ...BANDS[i], taxable: 0, tax: 0 });
+      }
+      break;
+    }
+  }
+  return { totalTax, breakdown };
+}
+
+function buildBandCards(breakdown, containerId) {
+  const maxTax = Math.max(...breakdown.map(b => b.tax), 1);
+  const list   = document.getElementById(containerId);
+  if (!list) return;
+  list.innerHTML = '';
+  breakdown.forEach((b, i) => {
+    const hit = b.tax > 0;
+    const pct = (b.tax / maxTax) * 100;
+    const card = document.createElement('div');
+    card.className = 'band-card';
+    card.innerHTML = `
+      <div class="band-num ${hit ? 'hit' : ''}">B${i+1}</div>
+      <div class="band-detail">
+        <div class="b-name">${b.label}</div>
+        <div class="b-desc">${b.desc}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%"></div></div>
+      </div>
+      <div class="band-tax-val ${hit ? 'hit' : 'zero'}">${hit ? '−'+fmt(b.tax) : fmt(0)}</div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+/* ══════════════════════════════════════════
+   TAB SWITCHER
+══════════════════════════════════════════ */
+function switchTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.main-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel' + name).classList.add('active');
+  document.getElementById('tab'   + name).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ══════════════════════════════════════════
+   TAB 1 — PAYE
+══════════════════════════════════════════ */
+let payeCache     = null;
+let currentPeriod = 'monthly';
+
+function calculatePAYE() {
+  const gross     = parseFloat(document.getElementById('gross').value)     || 0;
+  const basic     = parseFloat(document.getElementById('basic').value)     || 0;
+  const housing   = parseFloat(document.getElementById('housing').value)   || 0;
+  const transport = parseFloat(document.getElementById('transport').value) || 0;
+
+  if (gross === 0 && basic === 0) {
+    document.getElementById('payeResults').style.display = 'none';
+    return;
+  }
+
+  const mPension    = 0.08 * (basic + housing + transport);
+  const mNHF        = 0.025 * basic;
+  const aGross      = gross * 12;
+  const aPension    = mPension * 12;
+  const aNHF        = mNHF * 12;
+  const aChargeable = Math.max(0, aGross - aPension - aNHF);
+
+  const { totalTax: aTax, breakdown } = computePITBands(aChargeable);
+
+  const mTax = aTax / 12;
+  const mNet = gross - mPension - mNHF - mTax;
+  const aNet = mNet * 12;
+  const effectiveRate = aChargeable > 0 ? (aTax / aChargeable * 100).toFixed(2) : '0.00';
+  const taxBurden     = gross > 0 ? ((mTax / gross) * 100).toFixed(1) : '0.0';
+
+  payeCache = { gross, basic, mPension, mNHF, mTax, mNet, aNet, aTax, aChargeable, effectiveRate, taxBurden, breakdown };
+  renderPAYE();
+  setTimeout(() => document.getElementById('payeResults').scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+}
+
+function renderPAYE() {
+  if (!payeCache) return;
+  const r = payeCache;
+  const m = currentPeriod === 'annual' ? 12 : 1;
+
+  document.getElementById('payeResults').style.display = 'block';
+
+  document.getElementById('heroNetPay').textContent    = fmt(r.mNet);
+  document.getElementById('heroAnnualNet').textContent = fmt(r.aNet);
+  document.getElementById('heroTaxBurden').textContent = r.taxBurden + '%';
+  document.getElementById('heroETR').textContent       = r.effectiveRate + '%';
+
+  document.getElementById('pGross').textContent   = fmt(r.gross * m);
+  document.getElementById('pBasic').textContent   = fmt(parseFloat(document.getElementById('basic').value) * m);
+  document.getElementById('pPension').textContent = '− ' + fmt(r.mPension * m);
+  document.getElementById('pNHF').textContent     = '− ' + fmt(r.mNHF * m);
+  document.getElementById('pTax').textContent     = '− ' + fmt(r.mTax * m);
+  document.getElementById('pNet').textContent     = fmt(r.mNet * m);
+
+  document.getElementById('chargeableAmt').textContent  = fmt(r.aChargeable) + ' / yr';
+  document.getElementById('etrBadge').textContent       = r.effectiveRate + '% ETR';
+  document.getElementById('totalAnnualTax').textContent = fmt(r.aTax);
+
+  buildBandCards(r.breakdown, 'bandList');
+}
+
+function setPeriod(p) {
+  currentPeriod = p;
+  document.getElementById('btnMonthly').classList.toggle('active', p === 'monthly');
+  document.getElementById('btnAnnual').classList.toggle('active',  p === 'annual');
+  document.getElementById('payslipPeriodLabel').textContent = p === 'monthly' ? 'Monthly figures' : 'Annual projection';
+  renderPAYE();
+}
+
+function toggleBreakdown() {
+  const body  = document.getElementById('brkBody');
+  const arrow = document.getElementById('brkArrow');
+  const btn   = document.getElementById('brkBtn');
+  const open  = body.classList.toggle('open');
+  arrow.classList.toggle('open', open);
+  btn.querySelector('span').textContent = open ? '📊 Hide Tax Band Breakdown' : '📊 Show Tax Band Breakdown';
+}
+
+function resetPAYE() {
+  ['gross','basic','housing','transport'].forEach(id => document.getElementById(id).value = '');
+  payeCache = null;
+  currentPeriod = 'monthly';
+  document.getElementById('payeResults').style.display = 'none';
+  document.getElementById('btnMonthly').classList.add('active');
+  document.getElementById('btnAnnual').classList.remove('active');
+  document.getElementById('brkBody').classList.remove('open');
+  document.getElementById('brkArrow').classList.remove('open');
+  document.getElementById('brkBtn').querySelector('span').textContent = '📊 Show Tax Band Breakdown';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ══════════════════════════════════════════
+   TAB 2 — BUSINESS OWNER
+══════════════════════════════════════════ */
+let currentBizType = 'sole';
+
+function selectBizType(type) {
+  currentBizType = type;
+  document.getElementById('optSole').classList.toggle('selected', type === 'sole');
+  document.getElementById('optLtd').classList.toggle('selected',  type === 'ltd');
+  document.getElementById('soleInputs').style.display = type === 'sole' ? 'block' : 'none';
+  document.getElementById('ltdInputs').style.display  = type === 'ltd'  ? 'block' : 'none';
+  const biz = document.getElementById('bizResults');
+  biz.style.display = 'none';
+  biz.innerHTML = '';
+}
+
+function calculateBusiness() {
+  const container = document.getElementById('bizResults');
+  container.innerHTML = '';
+
+  /* ── SOLE PROPRIETORSHIP ── */
+  if (currentBizType === 'sole') {
+    const revenue  = parseFloat(document.getElementById('sRevenue').value)  || 0;
+    const expenses = parseFloat(document.getElementById('sExpenses').value) || 0;
+    const capital  = parseFloat(document.getElementById('sCapital').value)  || 0;
+
+    if (!revenue) { alert('Please enter your Annual Revenue to continue.'); return; }
+
+    const assessableProfit = Math.max(0, revenue - expenses - capital);
+    const { totalTax, breakdown } = computePITBands(assessableProfit);
+    const netProfit = assessableProfit - totalTax;
+    const etr       = assessableProfit > 0 ? (totalTax / assessableProfit * 100).toFixed(2) : '0.00';
+
+    container.style.display = 'block';
+    container.innerHTML = `
+      <div class="hero-banner">
+        <div class="hero-inner">
+          <div class="hero-left">
+            <div class="tag">Total Tax Payable (Annual)</div>
+            <div class="amount">${fmt(totalTax)}</div>
+            <div class="period">Direct Assessment · PIT Bands applied to Assessable Profit</div>
+          </div>
+          <div class="hero-right">
+            <div class="mini-stat">
+              <span class="ms-label">Net Profit After Tax</span>
+              <span class="ms-val">${fmt(netProfit)}</span>
+            </div>
+            <div class="mini-stat">
+              <span class="ms-label">Effective Tax Rate</span>
+              <span class="ms-val">${etr}%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass">
+        <div class="sec-head">
+          <div class="sec-icon">📋</div>
+          <div class="sec-head-text">
+            <h2>Sole Proprietorship Assessment</h2>
+            <span>Finance Act 2026 · Direct Assessment (Personal Income Tax)</span>
+          </div>
+        </div>
+
+        <div class="biz-result-grid">
+          <div class="biz-stat-card">
+            <div class="bsc-label">Annual Revenue</div>
+            <div class="bsc-val">${fmt(revenue)}</div>
+          </div>
+          <div class="biz-stat-card">
+            <div class="bsc-label">Allowable Expenses</div>
+            <div class="bsc-val red">− ${fmt(expenses)}</div>
+          </div>
+          <div class="biz-stat-card">
+            <div class="bsc-label">Capital Allowances</div>
+            <div class="bsc-val red">− ${fmt(capital)}</div>
+          </div>
+          <div class="biz-stat-card">
+            <div class="bsc-label">Assessable Profit</div>
+            <div class="bsc-val green">${fmt(assessableProfit)}</div>
+          </div>
+        </div>
+
+        <div class="biz-breakdown-row">
+          <span class="bdr-label"><div class="dot dot-red"></div>Personal Income Tax (PIT)</span>
+          <span class="bdr-val red">− ${fmt(totalTax)}</span>
+        </div>
+        <div class="biz-breakdown-row" style="border-top: 2px solid rgba(0,168,107,0.18); margin-top:4px; padding-top:14px; border-bottom:none;">
+          <span class="bdr-label" style="font-weight:700;color:var(--green-deep);">💰 Net Profit After Tax</span>
+          <span class="bdr-val green" style="font-size:1.05rem;">${fmt(netProfit)}</span>
+        </div>
+
+        <button class="breakdown-btn" id="soleBrkBtn" style="margin-top:20px;" onclick="toggleSoleBreakdown()">
+          <span>📊 Show PIT Band Breakdown</span>
+          <i class="arrow-icon" id="soleBrkArrow">▼</i>
+        </button>
+        <div class="breakdown-body" id="soleBrkBody">
+          <div class="chargeable-pill">
+            <span class="cp-label">Assessable Profit (Chargeable Income)</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="cp-val">${fmt(assessableProfit)}</span>
+              <span class="etr-badge">${etr}% ETR</span>
+            </div>
+          </div>
+          <div class="band-list" id="soleBandList"></div>
+          <div class="total-band-row">
+            <span class="tb-label">Total Annual Tax (PIT)</span>
+            <span class="tb-val">${fmt(totalTax)}</span>
+          </div>
+        </div>
+      </div>
+    `;
+
+    buildBandCards(breakdown, 'soleBandList');
+
+  /* ── LIMITED LIABILITY COMPANY ── */
+  } else {
+    const revenue = parseFloat(document.getElementById('lRevenue').value) || 0;
+    const profit  = parseFloat(document.getElementById('lProfit').value)  || 0;
+
+    if (!revenue) { alert('Please enter your Annual Revenue to continue.'); return; }
+
+    const THRESHOLD = 50_000_000;
+    const isExempt  = revenue <= THRESHOLD;
+
+    container.style.display = 'block';
+
+    if (isExempt) {
+      container.innerHTML = `
+        <div class="exempt-banner">
+          <div class="exempt-big">✅</div>
+          <div class="exempt-title">Small Company Exemption Applied!</div>
+          <div class="exempt-sub">
+            Your annual revenue of <strong>${fmt(revenue)}</strong> is within the<br/>
+            ₦50,000,000 threshold under the Finance Act 2026.<br/>
+            Your company qualifies for <strong>zero Corporate Income Tax (CIT)</strong>.
+          </div>
+          <div class="exempt-pill">CIT Rate: 0% &nbsp;·&nbsp; Revenue ≤ ₦50,000,000</div>
+        </div>
+
+        <div class="glass">
+          <div class="sec-head">
+            <div class="sec-icon">🏛️</div>
+            <div class="sec-head-text">
+              <h2>CIT Assessment — Small Company</h2>
+              <span>Finance Act 2026 · CITA · Small Company Exemption</span>
+            </div>
+          </div>
+          <div class="biz-breakdown-row">
+            <span class="bdr-label"><div class="dot dot-green"></div>Annual Revenue (Turnover)</span>
+            <span class="bdr-val">${fmt(revenue)}</span>
+          </div>
+          <div class="biz-breakdown-row">
+            <span class="bdr-label"><div class="dot dot-blue"></div>Assessable Profit (PBT)</span>
+            <span class="bdr-val">${fmt(profit)}</span>
+          </div>
+          <div class="biz-breakdown-row">
+            <span class="bdr-label"><div class="dot dot-green"></div>CIT @ 30% (Exempt)</span>
+            <span class="bdr-val green">₦0.00</span>
+          </div>
+          <div class="biz-breakdown-row">
+            <span class="bdr-label"><div class="dot dot-green"></div>Development Levy @ 4% (Exempt)</span>
+            <span class="bdr-val green">₦0.00</span>
+          </div>
+          <div class="biz-breakdown-row" style="border-top:2px solid rgba(0,168,107,0.18);margin-top:4px;padding-top:14px;border-bottom:none;">
+            <span class="bdr-label" style="font-weight:700;color:var(--green-deep);">💰 Total Tax Payable</span>
+            <span class="bdr-val green" style="font-size:1.05rem;">₦0.00</span>
+          </div>
+        </div>
+      `;
+    } else {
+      const cit       = profit * 0.30;
+      const devLevy   = profit * 0.04;
+      const totalTax  = cit + devLevy;
+      const netProfit = profit - totalTax;
+      const etr       = profit > 0 ? ((totalTax / profit) * 100).toFixed(2) : '0.00';
+
+      container.innerHTML = `
+        <div class="hero-banner">
+          <div class="hero-inner">
+            <div class="hero-left">
+              <div class="tag">Total Tax Payable (Annual)</div>
+              <div class="amount">${fmt(totalTax)}</div>
+              <div class="period">CIT 30% + Development Levy 4% on Assessable Profit</div>
+            </div>
+            <div class="hero-right">
+              <div class="mini-stat">
+                <span class="ms-label">Net Profit After Tax</span>
+                <span class="ms-val">${fmt(netProfit)}</span>
+              </div>
+              <div class="mini-stat">
+                <span class="ms-label">Combined Rate</span>
+                <span class="ms-val">${etr}%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass">
+          <div class="sec-head">
+            <div class="sec-icon">🏛️</div>
+            <div class="sec-head-text">
+              <h2>CIT Assessment — Large Company</h2>
+              <span>Finance Act 2026 · CITA · Revenue &gt; ₦50,000,000</span>
+            </div>
+          </div>
+
+          <div class="biz-result-grid">
+            <div class="biz-stat-card">
+              <div class="bsc-label">Annual Revenue</div>
+              <div class="bsc-val">${fmt(revenue)}</div>
+            </div>
+            <div class="biz-stat-card">
+              <div class="bsc-label">Assessable Profit (PBT)</div>
+              <div class="bsc-val">${fmt(profit)}</div>
+            </div>
+            <div class="biz-stat-card">
+              <div class="bsc-label">CIT @ 30%</div>
+              <div class="bsc-val red">− ${fmt(cit)}</div>
+            </div>
+            <div class="biz-stat-card">
+              <div class="bsc-label">Development Levy @ 4%</div>
+              <div class="bsc-val red">− ${fmt(devLevy)}</div>
+            </div>
+          </div>
+
+          <div class="biz-breakdown-row">
+            <span class="bdr-label"><div class="dot dot-red"></div>Corporate Income Tax (CIT) @ 30%</span>
+            <span class="bdr-val red">− ${fmt(cit)}</span>
+          </div>
+          <div class="biz-breakdown-row">
+            <span class="bdr-label"><div class="dot dot-purple"></div>Development Levy @ 4%</span>
+            <span class="bdr-val red">− ${fmt(devLevy)}</span>
+          </div>
+          <div class="biz-breakdown-row">
+            <span class="bdr-label" style="font-weight:700;color:var(--ink);">Total Tax Payable</span>
+            <span class="bdr-val red">− ${fmt(totalTax)}</span>
+          </div>
+          <div class="biz-breakdown-row" style="border-top:2px solid rgba(0,168,107,0.18);margin-top:4px;padding-top:14px;border-bottom:none;">
+            <span class="bdr-label" style="font-weight:700;color:var(--green-deep);">💰 Net Profit After Tax</span>
+            <span class="bdr-val green" style="font-size:1.05rem;">${fmt(netProfit)}</span>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  setTimeout(() => container.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+}
+
+function toggleSoleBreakdown() {
+  const body  = document.getElementById('soleBrkBody');
+  const arrow = document.getElementById('soleBrkArrow');
+  const btn   = document.getElementById('soleBrkBtn');
+  if (!body) return;
+  const open = body.classList.toggle('open');
+  arrow.classList.toggle('open', open);
+  btn.querySelector('span').textContent = open ? '📊 Hide PIT Band Breakdown' : '📊 Show PIT Band Breakdown';
+}
+
+function resetBusiness() {
+  ['sRevenue','sExpenses','sCapital','lRevenue','lProfit'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  const biz = document.getElementById('bizResults');
+  biz.style.display = 'none';
+  biz.innerHTML = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+/* ══════════════════════════════════════════
+   TOOLTIP — mobile tap toggle
+══════════════════════════════════════════ */
+function toggleTip(wrap) {
+  const isOpen = wrap.classList.contains('open');
+  /* Close any other open tooltips first */
+  document.querySelectorAll('.tip-wrap.open').forEach(w => {
+    w.classList.remove('open');
+    w.querySelector('.tip-icon').classList.remove('active');
+  });
+  if (!isOpen) {
+    wrap.classList.add('open');
+    wrap.querySelector('.tip-icon').classList.add('active');
+    /* Auto-close after 4 s on touch devices */
+    clearTimeout(wrap._tipTimer);
+    wrap._tipTimer = setTimeout(() => {
+      wrap.classList.remove('open');
+      wrap.querySelector('.tip-icon').classList.remove('active');
+    }, 4000);
+  }
+}
+
+/* Close tooltips when tapping anywhere else */
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.tip-wrap')) {
+    document.querySelectorAll('.tip-wrap.open').forEach(w => {
+      w.classList.remove('open');
+      w.querySelector('.tip-icon').classList.remove('active');
+    });
+  }
+});
+</script>
+
+</body>
+</html>
